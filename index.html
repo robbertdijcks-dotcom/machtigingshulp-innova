@@ -61,6 +61,13 @@ try { localStorage.removeItem("mh.toegang"); } catch(e){}
   .verdict.geen{background:var(--ok-soft);border-left:4px solid var(--ok)}
   .verdict.onduidelijk{background:var(--info-soft);border-left:4px solid var(--muted)}
   .verdict strong{display:block;margin-bottom:4px}
+  .zbvraag{border:1.5px solid #b9d3e3;background:#f4f9fc;border-radius:10px;padding:11px 13px;margin:12px 0 0 !important;align-items:center;font-weight:600}
+  label.inline.zbvraag{display:flex;gap:10px;padding:11px 13px;font-weight:600}
+  label.inline.zbvraag input[type=checkbox]{position:static;width:18px;height:18px;flex:none;margin:0}
+  .zbbalk{display:flex;gap:13px;align-items:center;border-radius:10px;padding:15px 17px;margin:12px 0 0;color:#fff}
+  .zbbalk.ja{background:#25693f}.zbbalk.nee{background:#8f5200}
+  .zbbalk .ic{flex:none;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:18px;font-weight:700}
+  .zbbalk b{display:block;font-size:17px;line-height:1.3}.zbbalk span.kl{display:block;font-size:13px;margin-top:3px;line-height:1.4}
   .alert{border-radius:8px;padding:10px 12px;margin:10px 0;font-size:13px}
   .alert.bad{background:var(--bad-soft);color:#6b1f1f}
   .alert.warn{background:var(--warn-soft);color:#5a3b00}
@@ -573,6 +580,7 @@ try { localStorage.removeItem("mh.toegang"); } catch(e){}
     <p class="hint" style="margin-top:0">Kies het label van de zorgpas. Je ziet meteen of er een machtiging nodig is, wanneer, en hoe je die indient.</p>
     <label for="chkLabel">Verzekeraar / label (zorgpas)</label>
     <select id="chkLabel"></select>
+    <label class="inline zbvraag" id="chkZbWrap" style="display:none"><input type="checkbox" id="chkZb"> Is er sprake van zorgbemiddeling? Vink dan aan</label>
     <label class="inline" id="chkLopendWrap" style="display:none;margin:8px 0 0"><input type="checkbox" id="chkLopend"> Cliënt is al in 2026 in zorg</label>
     <div id="chkUit"></div>
   </section>
@@ -630,7 +638,7 @@ try { localStorage.removeItem("mh.toegang"); } catch(e){}
   <section class="card paneel" id="pFaq" hidden>
     <div class="pkop"><button type="button" class="terug" data-terug>← Snelle check</button></div>
     <h2>Veelgestelde vragen</h2>
-  <div id="faqBlok"><div class="faq"><details><summary>Ik heb geen reactie van de verzekeraar gekregen. Wat nu?</summary><p>Vul bij Indienen, onder ‘Na het indienen’, de datum van indienen in. De tool rekent uit wanneer je een reactie kunt verwachten. Is die datum voorbij, vraag dan na bij de verzekeraar (telefoon of contactformulier) en noteer wanneer je dat hebt gedaan.</p></details><details><summary>De verzekeraar stelt aanvullende vragen of wijst de aanvraag af.</summary><p>Lees de reden in de brief. Ontbreekt er informatie, vul die dan aan via dezelfde route. Bij een afwijzing: overleg met de regiebehandelaar. De cliënt kan bezwaar maken bij de verzekeraar, en daarna eventueel naar de SKGZ. Meld het ook via ‘Vraag?’, zodat de tool kan worden bijgewerkt.</p></details><details><summary>Wie dient de aanvraag in: wij of de cliënt?</summary><p>Dat verschilt per verzekeraar. Je ziet het bij ‘Wie tekent’ en in de stappen bij Indienen. Bij DSW dient de cliënt de aanvraag zelf in; wij leveren de tekst en de bijlagen. Bij Zilveren Kruis vullen wij het webformulier in en uploaden we het formulier dat de cliënt heeft ondertekend.</p></details><details><summary>Zilveren Kruis: hoeveel van de € 4.000 is al gebruikt?</summary><p>Dat ziet alleen de cliënt, in Mijn Zilveren Kruis. De cliënt krijgt ook bericht rond € 3.000 vergoeding. Wij kunnen het bedrag niet inzien of opvragen. Vraag de cliënt dus op tijd naar de stand, en wacht niet op het bericht: ons signaal is € 2.500 gefactureerd.</p></details><details><summary>Welk label kies ik?</summary><p>Het label dat op de zorgpas staat, bijvoorbeeld FBTO of Univé, niet de naam van het concern. De tool weet bij welke verzekeraar het label hoort.</p></details><details><summary>Mag ik cliëntgegevens in de tool invullen?</summary><p>Nee. Vul naam, geboortedatum, verzekerdennummer en andere herleidbare gegevens pas in Word in, op de gele invulplekken. De tool slaat niets op en verstuurt niets.</p></details><details><summary>Iets klopt niet of ik mis iets.</summary><p>Klik rechtsboven op ‘Vraag?’. Er opent een mail aan Robbert met het onderdeel en de verzekeraar al ingevuld. Zet geen cliëntgegevens in de mail.</p></details></div></div>
+  <div id="faqBlok"><div class="faq"><details><summary>Ik heb geen reactie van de verzekeraar gekregen. Wat nu?</summary><p>Vul bij Indienen, onder ‘Na het indienen’, de datum van indienen in. De tool rekent uit wanneer je een reactie kunt verwachten. Is die datum voorbij, vraag dan na bij de verzekeraar (telefoon of contactformulier) en noteer wanneer je dat hebt gedaan.</p></details><details><summary>De verzekeraar stelt aanvullende vragen of wijst de aanvraag af.</summary><p>Lees de reden in de brief. Ontbreekt er informatie, vul die dan aan via dezelfde route. Bij een afwijzing: overleg met de regiebehandelaar. De cliënt kan bezwaar maken bij de verzekeraar, en daarna eventueel naar de SKGZ. Meld het ook via ‘Vraag?’, zodat de tool kan worden bijgewerkt.</p></details><details><summary>Wie dient de aanvraag in: wij of de cliënt?</summary><p>Dat verschilt per verzekeraar. Je ziet het bij ‘Wie tekent’ en in de stappen bij Indienen. Bij DSW dient de cliënt de aanvraag zelf in; wij leveren de tekst en de bijlagen. Bij Zilveren Kruis vullen wij het webformulier in en uploaden we het formulier dat de cliënt heeft ondertekend.</p></details><details><summary>De cliënt heeft zorgbemiddeling. Is er dan een machtiging nodig?</summary><p>Bij Zilveren Kruis niet, als via zorgbemiddeling het volledige NZa-tarief wordt vergoed. Controleer dat in de brief van de verzekeraar, ook of de toekenning in 2027 geldt. Bij een hogere vergoeding vanwege het hinderpaalcriterium is de machtiging wel nodig. Voor FBTO, Interpolis, De Friesland en ZieZo is dit nog niet bevestigd: volg daar de gewone route. Zet in de Snelle check het vinkje bij zorgbemiddeling aan, dan zie je het meteen.</p></details><details><summary>Zilveren Kruis: hoeveel van de € 4.000 is al gebruikt?</summary><p>Dat ziet alleen de cliënt, in Mijn Zilveren Kruis. De cliënt krijgt ook bericht rond € 3.000 vergoeding. Wij kunnen het bedrag niet inzien of opvragen. Vraag de cliënt dus op tijd naar de stand, en wacht niet op het bericht: ons signaal is € 2.500 gefactureerd.</p></details><details><summary>Welk label kies ik?</summary><p>Het label dat op de zorgpas staat, bijvoorbeeld FBTO of Univé, niet de naam van het concern. De tool weet bij welke verzekeraar het label hoort.</p></details><details><summary>Mag ik cliëntgegevens in de tool invullen?</summary><p>Nee. Vul naam, geboortedatum, verzekerdennummer en andere herleidbare gegevens pas in Word in, op de gele invulplekken. De tool slaat niets op en verstuurt niets.</p></details><details><summary>Iets klopt niet of ik mis iets.</summary><p>Klik rechtsboven op ‘Vraag?’. Er opent een mail aan Robbert met het onderdeel en de verzekeraar al ingevuld. Zet geen cliëntgegevens in de mail.</p></details></div></div>
   </section>
 </div>
 
@@ -654,6 +662,7 @@ try { localStorage.removeItem("mh.toegang"); } catch(e){}
     <h2><span class="n">1</span>Verzekeraar en aanvraag</h2>
     <label for="label">Verzekeraar / label (zorgpas)</label>
     <select id="label"></select>
+    <label class="inline zbvraag" id="zbWrap" style="display:none"><input type="checkbox" id="zorgbem"> Is er sprake van zorgbemiddeling? Vink dan aan</label>
     <div id="verdict"></div>
     <div class="row">
       <div>
@@ -1126,7 +1135,7 @@ window.MH_REGELS = (function(){
 const CONCERNS = {
   achmea:{name:"Achmea", regime:"drempel", form:"kern",
     regimeTekst:"Machtiging nodig zodra de vergoeding in 2027 boven € 4.000 komt",
-    wanneer:"Vóórdat de cliënt in 2027 meer dan € 4.000 vergoed krijgt voor niet-gecontracteerde ambulante ggz (vergoedingen van álle niet-gecontracteerde aanbieders tellen mee). Overgangsregeling: eerste consult in 2026, dezelfde diagnose en hetzelfde label: zonder machtiging tot en met 30-6-2027. Een andere diagnose in 2027 of een overstap naar een ander label (ook binnen Achmea) valt er niet onder. Eerder aanvragen mag, maar Zilveren Kruis vraagt dit alleen te doen als vrijwel zeker is dat de grens wordt overschreden. Werkwijze: aanvragen zodra er in 2027 ongeveer € 2.500 is gefactureerd en de behandeling doorloopt. De cliënt ondertekent het vaste formulier dat in het webformulier staat; dat uploaden wij ondertekend bij de aanvraag. Is de behandeling al geëvalueerd, dan gaat de evaluatie mee (een evaluatieverslag uit het behandelplan is genoeg). De machtiging geldt een jaar.",
+    wanneer:"Vóórdat de cliënt in 2027 meer dan € 4.000 vergoed krijgt voor niet-gecontracteerde ambulante ggz (vergoedingen van álle niet-gecontracteerde aanbieders tellen mee). Overgangsregeling: eerste consult in 2026, dezelfde diagnose en hetzelfde label: zonder machtiging tot en met 30-6-2027. Een andere diagnose in 2027 of een overstap naar een ander label (ook binnen Achmea) valt er niet onder. Eerder aanvragen mag, maar Zilveren Kruis vraagt dit alleen te doen als vrijwel zeker is dat de grens wordt overschreden. Werkwijze: aanvragen zodra er in 2027 ongeveer € 2.500 is gefactureerd en de behandeling doorloopt. De cliënt ondertekent het vaste formulier dat in het webformulier staat; dat uploaden wij ondertekend bij de aanvraag. Is de behandeling al geëvalueerd, dan gaat de evaluatie mee (een evaluatieverslag uit het behandelplan is genoeg). De machtiging geldt een jaar. Uitzondering: vergoedt Zilveren Kruis via zorgbemiddeling het volledige NZa-tarief, omdat er binnen de Treeknorm geen gecontracteerde zorg is, dan geldt deze procedure niet. Een hogere vergoeding vanwege het hinderpaalcriterium is iets anders: dan is de machtiging wél nodig en telt die vergoeding mee. Bevestigd voor Zilveren Kruis; voor de andere Achmea-labels wordt dit nog nagevraagd.",
     aanvrager:"Zorgaanbieder vult het aanvraagformulier in, met de eigen gegevens en die van de verzekerde",
     kanaal:"Zilveren Kruis: online aanvraagformulier op zk.nl/machtigingggz (voor ambulante ggz vanaf 1 januari 2027). Het formulier dat daar nu staat, is voor verblijf.",
     beoordeling:"Doelmatigheid en rechtmatigheid, aan de hand van de behandelrichtlijnen van de beroepsgroep.",
@@ -1727,7 +1736,10 @@ function sums(r){
 /* ===================== STATUS-BLOKKEN ===================== */
 function renderVerdict(){
   const c = curConcern(); const v = $("verdict");
+  $("zbWrap").style.display = c && c.key==="achmea" ? "flex" : "none";
   if(!c){ v.innerHTML = ""; return; }
+  const zb = c.key==="achmea" && $("zorgbem").checked;
+  if(zb && zbGeen($("label").value)){ v.innerHTML = zbBalk($("label").value); return; }
   const lo = c.labelOpts||{};
   const eerste = t => { if(!t) return ""; const m = String(t).match(/^(.+?\.)(?=\s+[A-ZÀ-Ý‘(]|$)/); return m ? m[1] : t; };
   const BIJLAGEN = {dsw:"Verwijsbrief, behandelplan en offerte (alle drie verplicht)", zz:"Offerte volgens het zorgprestatiemodel, getekend door behandelaar én cliënt", asr:"Voorgesteld behandeltraject en offerte"};
@@ -1737,7 +1749,7 @@ function renderVerdict(){
     ${BIJLAGEN[c.form]?`<div>Bijlagen</div><div>${BIJLAGEN[c.form]}</div>`:""}
     <div>Reactie</div><div>${eerste(c.termijn)}</div>
     <button type="button" class="golink" id="naarIndienen">Alles over indienen</button></div>` : "";
-  v.innerHTML = `<div class="verdict ${c.regime}"><strong>${c.regimeTekst}</strong>${c.name} · ${c.nieuw}${c.extra?"<br>"+c.extra:""}${lo.check?"<br><i>Dit label is niet afzonderlijk gecontroleerd; uitgangspunt is de regel van het concern.</i>":""}</div>${kaart}`;
+  v.innerHTML = `${zb ? zbBalk($("label").value) : ""}<div class="verdict ${c.regime}"><strong>${c.regimeTekst}</strong>${c.name} · ${c.nieuw}${c.extra?"<br>"+c.extra:""}${lo.check?"<br><i>Dit label is niet afzonderlijk gecontroleerd; uitgangspunt is de regel van het concern.</i>":""}</div>${kaart}`;
   const ni = $("naarIndienen"); if(ni) ni.onclick = ()=>toonUitvoer("indienen");
 }
 function renderVisibility(){
@@ -1746,7 +1758,7 @@ function renderVisibility(){
   $("coordVrij").style.display = (!$("regieGelijk").checked && $("coordPersoon").value==="") ? "grid" : "none";
   $("multiWrap").style.display = $("setting").value==="multi" ? "block" : "none";
   $("c_verlengingWrap").style.display = $("soortAanvraag").value==="verlenging" ? "block" : "none";
-  { const cc = curConcern(); $("lopendWrap").style.display = cc && (cc.key==="achmea"||cc.key==="dsw") ? "flex" : "none"; $("lopendLabelTxt").style.display = cc && cc.key==="achmea" ? "inline" : "none"; }
+  { const cc = curConcern(); $("lopendWrap").style.display = cc && (cc.key==="achmea"||cc.key==="dsw") && !(cc.key==="achmea" && $("zorgbem").checked && zbGeen($("label").value)) ? "flex" : "none"; $("lopendLabelTxt").style.display = cc && cc.key==="achmea" ? "inline" : "none"; }
   $("c_contact").style.display = c && c.form==="zz" ? "block" : "none";
   const kort = c && c.regime==="geen";
   $("aanvraagOpties").style.display = kort ? "none" : "block";
@@ -2177,6 +2189,7 @@ function renderOutput(){
     da = !x.s.hasTarief ? `<div class="alert info">Achmea: ${signaal} Vul tarieven in voor een inschatting. ${elders}</div>`
        : x.s.kost>=4000 ? `<div class="alert warn">De verwachte nota (${eur(x.s.kost)}) komt boven € 4.000, dus de grens wordt waarschijnlijk bereikt. ${signaal} ${elders}</div>`
        : `<div class="alert info">De verwachte nota (${eur(x.s.kost)}) blijft onder € 4.000. Aanvragen is waarschijnlijk niet nodig, tenzij de behandeling wordt verlengd of de cliënt in 2027 ook elders zorg zonder contract krijgt. ${signaal} ${elders}</div>`;
+    if($("zorgbem").checked) da = zbGeen($("label").value) ? zbBalk($("label").value) : zbBalk($("label").value) + da;
   }
   $("drempelAlert").innerHTML = da;
 
@@ -2268,9 +2281,19 @@ function portaalKnop(c, klein){
   if(!p) return "";
   return `<a class="btn ${klein?"small ":""}portaal" href="${p.url}" target="_blank" rel="noopener">${esc0(p.txt)} <span aria-hidden="true">↗</span></a>`;
 }
+/* Zorgbemiddeling bij Achmea: bevestigd voor Zilveren Kruis (23-12-2026); andere labels zijn nagevraagd.
+   Komt er antwoord, zet het label dan in ZB_BEVESTIGD. */
+const ZB_BEVESTIGD = ["Zilveren Kruis"];
+const zbGeen = label => ZB_BEVESTIGD.includes(label);   // zorgbemiddeling = geen machtiging nodig
+function zbBalk(label){
+  return zbGeen(label)
+    ? `<div class="zbbalk ja" role="status"><span class="ic" aria-hidden="true">✓</span><div><b>Geen machtiging nodig bij ${esc0(label)}</b><span class="kl">Check de brief: volledige vergoeding via zorgbemiddeling (niet het hinderpaalcriterium), geldig in 2027.</span></div></div>`
+    : `<div class="zbbalk nee" role="status"><span class="ic" aria-hidden="true">!</span><div><b>Volg bij ${esc0(label)} de gewone route</b><span class="kl">Of de machtiging hier vervalt bij zorgbemiddeling, is nagevraagd en nog niet bevestigd.</span></div></div>`;
+}
 function renderIndienen(c, x){
   const p = $("proces"), na = $("naIndienen");
   if(!c){ p.innerHTML = '<p class="hint">Kies een verzekeraar.</p>'; na.hidden = true; return; }
+  if(c.key==="achmea" && $("zorgbem").checked && zbGeen($("label").value)){ p.innerHTML = zbBalk($("label").value); na.hidden = true; return; }
   if(c.regime==="geen"||c.regime==="onduidelijk"){
     p.innerHTML = `<div class="verdict ${c.regime}"><strong>${c.regimeTekst}</strong>${c.extra||""}</div><p class="hint" style="margin-top:10px">Geen machtiging, maar alleen zorg volgens de ZN-circulaire wordt vergoed. De tekst in het tabblad Aanvraag is bruikbaar als samenvatting van het behandelplan.</p>`;
     na.hidden = true; return;
@@ -2281,6 +2304,7 @@ function renderIndienen(c, x){
   p.innerHTML = `${r?`<div style="margin-bottom:6px">${routePill(r)}<b>${ROUTE_SOORT[r.type].n}</b></div><p class="hint" style="margin:0">${ROUTE_SOORT[r.type].uitleg}</p>`:""}
     ${portaalKnop(c) ? `<div style="margin:10px 0 4px">${portaalKnop(c)}</div>` : ""}
     ${lo.kanaal?`<div class="alert info" style="margin-top:8px">${lo.kanaal}</div>`:""}
+    ${c.key==="achmea" && $("zorgbem").checked ? zbBalk($("label").value) : ""}
     <div class="chkgrid">
       <div>Wanneer</div><div>${r ? r.moment : c.wanneer}</div>
       <div>Wie tekent</div><div>${r ? r.tekent : c.aanvrager}</div>
@@ -2386,13 +2410,17 @@ function renderCheck(){
   if(!sel.options.length || sel.dataset.bron !== $("label").innerHTML.length+""){ const oud = sel.value; sel.innerHTML = $("label").innerHTML; sel.value = oud; sel.dataset.bron = $("label").innerHTML.length+""; }
   const c = concernVoor(sel.value), uit = $("chkUit");
   $("chkLopendWrap").style.display = c && (c.key==="achmea"||c.key==="dsw") ? "flex" : "none";
+  $("chkZbWrap").style.display = c && c.key==="achmea" ? "flex" : "none";
+  const zb = !!c && c.key==="achmea" && $("chkZb").checked;
+  if(zb && zbGeen(sel.value)) $("chkLopendWrap").style.display = "none";
   if(!c){ uit.innerHTML = ""; }
+  else if(zb && zbGeen(sel.value)){ uit.innerHTML = zbBalk(sel.value); }
   else {
     const r = ROUTES[c.key], lo = c.labelOpts||{}, nodig = c.regime==="vooraf"||c.regime==="drempel", lop = $("chkLopend").checked;
     let lopTxt = "";
     if(lop && c.key==="achmea") lopTxt = `<div class="alert info" style="margin-top:10px"><b>Al in zorg in 2026</b> (eerste consult in 2026, zelfde diagnose, zelfde label): zonder toestemming tot en met 30 juni 2027. Loopt de behandeling daarna door? Meer dan ca. € 667 per maand gefactureerd: grens vóór 1 juli, aanvragen in april/mei (groep A). Ca. € 333 tot € 667 per maand: grens later in 2027, aanvragen bij het signaal van € 2.500 (groep B). Minder: in 2027 geen machtiging nodig.</div>`;
     if(lop && c.key==="dsw") lopTxt = `<div class="alert info" style="margin-top:10px"><b>Al in zorg in 2026:</b> de cliënt vraagt in de loop van 2027 een machtiging aan; DSW maakt de planning nog bekend. Tot het besluit vergoedt DSW gewoon volgens de regels voor zorg zonder contract. Let op: de 300 minuten diagnostiek tellen per traject, dus ook de minuten uit 2026.</div>`;
-    uit.innerHTML = `<div class="verdict ${c.regime}" style="margin-top:12px"><strong>${c.regimeTekst}</strong>${c.name} · ${c.nieuw}${c.extra?"<br>"+c.extra:""}${lo.check?"<br><i>Dit label is niet afzonderlijk gecontroleerd; uitgangspunt is de regel van het concern.</i>":""}</div>
+    uit.innerHTML = `${zb ? zbBalk(sel.value) : ""}<div class="verdict ${c.regime}" style="margin-top:12px"><strong>${c.regimeTekst}</strong>${c.name} · ${c.nieuw}${c.extra?"<br>"+c.extra:""}${lo.check?"<br><i>Dit label is niet afzonderlijk gecontroleerd; uitgangspunt is de regel van het concern.</i>":""}</div>
       ${tijdlijnHtml(c, lop)}
       ${nodig?`<div class="chkgrid">
         <div>Wanneer</div><div>${r ? r.moment : c.wanneer}</div>
@@ -2407,7 +2435,7 @@ function renderCheck(){
       ${nodig?`<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn small" id="chkNaarAanvraag">Aanvraag maken voor ${esc0(sel.value)}</button>${portaalKnop(c, true).replace('class="btn small portaal"','class="btn small secondary portaal"')}</div>`:""}`;
     if($("chkStart")) $("chkStart").oninput = e=>{ chkStartWaarde = e.target.value; updateChkVerleng(c, lop); };
     if($("chkVerlengUit")) updateChkVerleng(c, lop);
-    const b = $("chkNaarAanvraag"); if(b) b.onclick = ()=>{ $("label").value = sel.value; if(c.key==="achmea"||c.key==="dsw") $("lopend2026").checked = lop; kiesModus("machtiging"); goStep(1); };
+    const b = $("chkNaarAanvraag"); if(b) b.onclick = ()=>{ $("label").value = sel.value; if(c.key==="achmea"||c.key==="dsw") $("lopend2026").checked = lop; $("zorgbem").checked = zb; kiesModus("machtiging"); goStep(1); };
   }
   // overzicht alle concerns
   const rijen = Object.entries(CONCERNS).filter(([k])=>k!=="szvk").map(([k,cc])=>{ const rr = ROUTES[k], nod = cc.regime==="vooraf"||cc.regime==="drempel";
@@ -2502,6 +2530,7 @@ function initVraag(){
 
 /* ===================== NIEUWS EN UITLEG ===================== */
 const WIJZIGINGEN = [
+  ["2026-12-23","Zorgbemiddeling: nieuw vinkje in de Snelle check en in stap 1. Bij Zilveren Kruis zie je dan een groene balk: geen machtiging nodig. Voor de andere Achmea-labels is het nagevraagd."],
   ["2026-12-23","Zilveren Kruis: antwoord van 23 december verwerkt (ondertekend formulier uploaden, evaluatieverslag uit het behandelplan is genoeg, de cliënt ziet de stand van de € 4.000)."],
   ["2026-12-23","Inloggen kan alleen nog met je Innova-account; de toegangscode is vervallen."],
   ["2026-12-21","Knop ‘Terug naar invullen’ op de pagina met de aanvraag of het behandelplan; waarschuwing bij verversen of sluiten zodra er iets is ingevuld."],
@@ -2517,7 +2546,7 @@ const WIJZIGINGEN = [
 const NIEUWS0 = {id:"2026-12-17", tekst:"<b>Nieuw (17-12-2026):</b> in de Snelle check zie je welke interventie bij welke diagnose past, en met de knop <b>Vraag?</b> mail je Robbert. Bij Indienen staat nu een knop naar het formulier of portaal van de verzekeraar. DSW-regels bijgewerkt op 16-12."};
 function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
 function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
-const NIEUWS = {id:"2026-12-23", tekst:"<b>Nieuw (23-12-2026):</b> Zilveren Kruis heeft onze vragen beantwoord. De cliënt ondertekent een vast formulier dat je uploadt bij de aanvraag, en alleen de cliënt ziet hoeveel van de € 4.000 is gebruikt. Alle wijzigingen staan onderaan bij ‘Wat is er veranderd’."};
+const NIEUWS = {id:"2026-12-23c", tekst:"<b>Nieuw:</b> heeft de cliënt zorgbemiddeling? Zet het vinkje aan en je ziet meteen of er een machtiging nodig is. Alle wijzigingen staan onderaan bij ‘Wat is er veranderd’."};
 function toonWijzigingen(){
   const ov = $("uitlegOv");
   ov.innerHTML = `<div class="card" style="max-width:620px"><h2 style="margin-top:0">Wat is er veranderd</h2>
@@ -2684,6 +2713,7 @@ function renderGrens(){
 function initCheck(){
   $("chkLabel").addEventListener("change", renderCheck);
   $("chkLopend").addEventListener("change", renderCheck);
+  $("chkZb").addEventListener("change", renderCheck);
 }
 
 
@@ -3385,7 +3415,7 @@ function renderLetOp(){
   if(mis.length && window.__toonVerplicht){ const stap = mis[0].stap;
     items.push([window.__toonVerplicht?0:1, `<b>Verplicht, nog niet ingevuld (${mis.length}):</b> ${mis.map(m=>m.naam).join(", ")}.`, stap]); }
   if(SECTOR!=="wv"){ const cc = curConcern();
-    if(cc && $("lopend2026").checked && cc.key==="achmea") items.push([2, `<b>Achmea, al in zorg in 2026:</b> de behandeling mag zonder toestemming doorlopen tot en met 30 juni 2027. Loopt de behandeling daarna door en wordt de grens vóór 1 juli bereikt? Vraag dan in april of mei aan: vanaf 1 juli is toestemming nodig als de vergoeding sinds 1 januari 2027 boven € 4.000 komt. Let op: de overgangsregeling geldt alleen als het eerste consult in 2026 was, het om dezelfde diagnose gaat en de cliënt bij hetzelfde label blijft. Behandeling op een andere diagnose, of een overstap per 1 januari naar een ander label (ook binnen Achmea, bijvoorbeeld van FBTO naar Zilveren Kruis): geen overgangsregeling, de cliënt telt als nieuw.`, 1]);
+    if(cc && $("lopend2026").checked && cc.key==="achmea" && !($("zorgbem").checked && zbGeen($("label").value))) items.push([2, `<b>Achmea, al in zorg in 2026:</b> de behandeling mag zonder toestemming doorlopen tot en met 30 juni 2027. Loopt de behandeling daarna door en wordt de grens vóór 1 juli bereikt? Vraag dan in april of mei aan: vanaf 1 juli is toestemming nodig als de vergoeding sinds 1 januari 2027 boven € 4.000 komt. Let op: de overgangsregeling geldt alleen als het eerste consult in 2026 was, het om dezelfde diagnose gaat en de cliënt bij hetzelfde label blijft. Behandeling op een andere diagnose, of een overstap per 1 januari naar een ander label (ook binnen Achmea, bijvoorbeeld van FBTO naar Zilveren Kruis): geen overgangsregeling, de cliënt telt als nieuw.`, 1]);
     if(cc && $("lopend2026").checked && cc.key==="dsw") items.push([2, `<b>DSW, al in zorg in 2026:</b> de cliënt vraagt in de loop van 2027 een machtiging aan; DSW maakt de planning bekend en vergoedt tot het besluit gewoon door. De tool vermeldt in de aanvraag dat de behandeling in 2026 is gestart.`, 1]); }
   if(SECTOR!=="wv"){ const zonder = nevens().filter(n=>n.mede && !n.invloed);
     if(zonder.length) items.push([1, `<b>Nevendiagnose zonder toelichting:</b> ${zonder.map(n=>n.naam).join(", ")} wordt mede behandeld, maar de invloed op het behandelbeleid ontbreekt. Zonder toelichting telt de nevendiagnose voor de beoordelaar nauwelijks mee.`, 2]); }
@@ -3753,7 +3783,7 @@ $("regelsStand").textContent = datNL(REGELS_INFO.gecontroleerd);
 $("regelsRegel").textContent = `Regelversie ${REGELS_INFO.versie} · gecontroleerd op ${datNL(REGELS_INFO.gecontroleerd)}` +  ` · licentie: ${licNaam()}`;
 initSelects(); vulRegieOpties(); initSjablonen(); initPrivacyBanner(); initNieuwsUitleg(); setupSteps(); initWV();
 $("setting").addEventListener("change", vulRegieOpties); $("setting").addEventListener("change", ()=>{ $("inzet").querySelectorAll(".irow").forEach(tr=>tr._upd&&tr._upd()); renderOutput(); }); $("regie").addEventListener("change", vulRegieOpties); renderSectorBar(); if(SECTOR!=="ggz") kiesSector(SECTOR);
-["ivWeergave","label","stoornis","zvtAdv","zvtKeuze","setting","stepped","indiener","soortAanvraag","lopend2026","dxStatus","mate","detox","vestiging","regiePersoon","coordPersoon","monitoring"].forEach(id=>$(id).addEventListener("change",renderAll));
+["ivWeergave","label","stoornis","zvtAdv","zvtKeuze","setting","stepped","indiener","soortAanvraag","lopend2026","zorgbem","dxStatus","mate","detox","vestiging","regiePersoon","coordPersoon","monitoring"].forEach(id=>$(id).addEventListener("change",renderAll));
 ["depSympt","privacy","regieGelijk","toestemming"].forEach(id=>$(id).addEventListener("change",renderAll));
 initCheck(); initIvCheck(); initTarZoeker(); initGrens(); initTegels(); initNaIndienen();
 initBehandelplan();
